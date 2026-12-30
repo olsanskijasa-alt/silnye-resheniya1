@@ -1,1011 +1,454 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Выход за рамки. 1 ступень программы «Портфель решений»</title>
-  <meta name="description" content="1 ступень «Выход за рамки»: переводим ситуацию в задачу и находим сильное решение инструментами ТРИЗ. 8–10 января 2027, Новосибирск, офлайн.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0B1F3A;
-      --gold: #D4AF37;
-      --gold-2: #E3C04B;
-      --gold-soft: rgba(212, 175, 55, .10);
-      --white: #F5F7FA;
-      --muted: #A9B7C9;
-      --text-soft: #C9D5E4;
-      --line-soft: rgba(255, 255, 255, .09);
-      --radius: 18px;
-      --max: 1120px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
-    body {
-      margin: 0;
-      font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-      background:
-        radial-gradient(900px 600px at 85% -10%, rgba(212, 175, 55, .14), transparent 60%),
-        radial-gradient(700px 500px at -10% 30%, rgba(30, 80, 140, .35), transparent 60%),
-        var(--bg);
-      color: var(--white);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    a { color: var(--gold); text-decoration: none; }
-    a:hover { color: var(--gold-2); }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
-    .section { padding: clamp(56px, 8vw, 104px) 0; position: relative; }
-    .section.alt {
-      border-top: 1px solid rgba(255, 255, 255, .06);
-      border-bottom: 1px solid rgba(255, 255, 255, .06);
-      background: linear-gradient(180deg, rgba(212, 175, 55, .055), transparent 65%);
-    }
-    .kicker {
-      margin: 0 0 14px;
-      color: var(--gold);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    h2 {
-      margin: 0 0 28px;
-      font-size: clamp(1.8rem, 4.5vw, 2.7rem);
-      line-height: 1.1;
-      letter-spacing: -.01em;
-      font-weight: 800;
-    }
-    .skip { position: absolute; left: -9999px; top: 0; background: var(--gold); color: var(--bg); padding: 10px 16px; z-index: 100; }
-    .skip:focus { left: 12px; top: 12px; }
-
-    .site-header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 31, 58, .88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(212, 175, 55, .18);
-    }
-    .header-inner {
-      max-width: var(--max); margin: 0 auto; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    }
-    .logo { color: var(--white); font-weight: 800; font-size: 1.02rem; white-space: nowrap; }
-    .logo span { color: var(--gold); }
-    .nav {
-      display: none; position: absolute; top: 100%; left: 0; right: 0;
-      flex-direction: column; gap: 14px; padding: 18px 20px 22px;
-      background: var(--bg); border-bottom: 1px solid var(--gold-soft);
-    }
-    .nav.open { display: flex; }
-    .nav a { color: var(--text-soft); font-size: .92rem; font-weight: 600; }
-    .nav a:hover { color: var(--gold); }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .burger {
-      width: 46px; height: 46px; border-radius: 12px;
-      border: 1px solid var(--gold-soft); background: transparent;
-      color: var(--gold); font-size: 1.25rem; cursor: pointer;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 54px; padding: 0 26px; border-radius: 999px;
-      border: 1px solid var(--gold); background: var(--gold); color: var(--bg);
-      font-family: inherit; font-size: 1rem; font-weight: 800; text-align: center;
-      cursor: pointer; transition: transform .15s ease, background .2s ease;
-    }
-    .btn:hover { background: var(--gold-2); color: var(--bg); transform: translateY(-1px); }
-    .btn-ghost { background: transparent; color: var(--gold); border-color: rgba(212, 175, 55, .5); }
-    .btn-ghost:hover { background: var(--gold-soft); color: var(--gold-2); }
-    .btn-small { min-height: 44px; padding: 0 18px; font-size: .88rem; }
-
-    .hero { padding: clamp(44px, 7vw, 96px) 0; }
-    .hero-grid { display: grid; gap: 44px; align-items: center; }
-    .hero-kicker {
-      margin: 0 0 14px; padding-left: 12px; border-left: 2px solid var(--gold);
-      color: var(--muted); font-size: .98rem;
-    }
-    h1 {
-      margin: 0 0 20px;
-      font-size: clamp(2.1rem, 6.4vw, 3.8rem);
-      line-height: 1.05; letter-spacing: -.02em; font-weight: 800;
-    }
-    .lead { margin: 0 0 28px; max-width: 56ch; color: var(--text-soft); font-size: clamp(1rem, 2.2vw, 1.16rem); }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .micro { margin: 0; color: var(--muted); font-size: .88rem; }
-
-    .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: 280px; }
-    .glow {
-      position: absolute; width: 420px; height: 420px; max-width: 90vw;
-      background: radial-gradient(circle, rgba(212, 175, 55, .26), transparent 65%);
-      filter: blur(18px); pointer-events: none;
-    }
-    .hero-photo-frame {
-      position: relative; width: 100%; max-width: 430px;
-      aspect-ratio: 4 / 4.6;
-      border-radius: 24px; overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, .45);
-      background: #0F2947;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06) inset;
-    }
-    .hero-photo-img {
-      display: block; width: 100%; height: 100%;
-      object-fit: cover; object-position: center top;
-    }
-    .photo-caption {
-      position: absolute; left: 14px; right: 14px; bottom: 12px;
-      padding: 8px 12px; border-radius: 12px;
-      background: rgba(11, 31, 58, .78);
-      color: #DCE6F2; font-size: .78rem; line-height: 1.35;
-      backdrop-filter: blur(8px);
-    }
-    .scheme {
-      position: relative; width: 100%; max-width: 430px;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-      padding: 24px; border: 1px solid rgba(212, 175, 55, .32); border-radius: 24px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01));
-    }
-    .node {
-      width: 100%; display: flex; align-items: center; gap: 14px;
-      padding: 16px 18px; border: 1px solid rgba(212, 175, 55, .42); border-radius: 16px;
-      background: rgba(212, 175, 55, .08); font-size: 1.05rem; font-weight: 700;
-    }
-    .node.gold { background: rgba(212, 175, 55, .18); border-color: var(--gold); box-shadow: 0 0 34px rgba(212, 175, 55, .16); }
-    .node .num { color: var(--gold); font-size: .72rem; letter-spacing: .1em; }
-    .arrow { color: var(--gold); font-size: 1.6rem; transform: rotate(90deg); }
-
-    .pain-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .pain-card {
-      min-height: 150px; padding: 24px 20px;
-      border: 1px solid var(--line-soft); border-radius: var(--radius);
-      background: rgba(255, 255, 255, .03);
-      transition: border-color .2s ease, transform .2s ease;
-    }
-    .pain-card:hover { border-color: rgba(212, 175, 55, .5); transform: translateY(-2px); }
-    .pain-card .index { color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .1em; }
-    .pain-card p { margin: 14px 0 0; font-size: clamp(1.05rem, 2vw, 1.22rem); font-weight: 700; line-height: 1.25; }
-    .pain-card small { display: block; margin-top: 8px; color: var(--muted); font-size: .88rem; }
-
-    .section-note {
-      margin: 28px 0 0; padding: 20px 22px;
-      border-left: 2px solid var(--gold); border-radius: 0 14px 14px 0;
-      background: var(--gold-soft); color: #DCE6F2; font-size: 1.04rem; font-weight: 600;
-    }
-
-    .method-grid { display: grid; gap: 40px; }
-    .chips { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-    .chips li {
-      padding: 9px 14px; border: 1px solid rgba(212, 175, 55, .35); border-radius: 999px;
-      background: rgba(212, 175, 55, .06); color: #E8D9A8; font-size: .9rem;
-    }
-    .quote-card {
-      margin: 0; padding: 28px; border: 1px solid rgba(212, 175, 55, .35); border-radius: 22px;
-      background: linear-gradient(160deg, rgba(212, 175, 55, .13), rgba(255, 255, 255, .02));
-    }
-    .big-quote { margin: 0 0 18px; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; line-height: 1.25; }
-    .sub-quote { margin: 0 0 14px; color: #D5DFEC; font-size: 1.04rem; }
-    .quote-card footer { color: var(--gold); font-size: .88rem; font-weight: 700; }
-
-    .results-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .result-card { padding: 26px 22px; border: 1px solid var(--line-soft); border-radius: var(--radius); background: rgba(255, 255, 255, .03); }
-    .result-card .num { color: var(--gold); font-size: .8rem; font-weight: 800; letter-spacing: .1em; }
-    .result-card h3 { margin: 12px 0 8px; font-size: 1.22rem; }
-    .result-card p { margin: 0; color: var(--text-soft); }
-
-    .cta-strip {
-      margin-top: 34px; padding: 22px 24px;
-      border: 1px solid rgba(212, 175, 55, .28); border-radius: 20px;
-      background: var(--gold-soft);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-    }
-    .cta-strip p { margin: 0; font-weight: 700; font-size: 1.05rem; }
-
-    .acc { margin-bottom: 12px; border: 1px solid var(--line-soft); border-radius: 16px; background: rgba(255, 255, 255, .02); overflow: hidden; }
-    .acc summary { display: flex; align-items: center; gap: 14px; padding: 20px 22px; cursor: pointer; list-style: none; font-weight: 700; font-size: 1.03rem; }
-    .acc summary::-webkit-details-marker { display: none; }
-    .acc summary::after { content: "+"; margin-left: auto; color: var(--gold); font-size: 1.4rem; transition: transform .2s ease; }
-    .acc[open] summary::after { transform: rotate(45deg); }
-    .acc summary .num { flex: 0 0 auto; color: var(--gold); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
-    .acc-body { padding: 0 22px 20px; color: var(--text-soft); }
-    .acc-body p { margin: 0; }
-
-    .format-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
-    .format-item { padding: 20px; border: 1px solid var(--line-soft); border-radius: 16px; background: rgba(255, 255, 255, .03); }
-    .format-item strong { display: block; color: var(--gold); font-size: 1.16rem; }
-    .format-item span { color: var(--muted); font-size: .94rem; }
-    .format-notes { display: grid; gap: 16px; margin-top: 24px; grid-template-columns: 1fr; }
-    .note-card { padding: 22px; border: 1px solid var(--line-soft); border-radius: 16px; background: rgba(255, 255, 255, .03); }
-    .note-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
-    .note-card p { margin: 0; color: var(--text-soft); }
-
-    .speakers-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
-    .speaker { padding: 28px; border: 1px solid var(--line-soft); border-radius: 22px; background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .02)); }
-    .speaker-photo {
-      width: 96px; height: 96px; margin-bottom: 16px;
-      border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--gold);
-    }
-    .speaker-photo.left  { object-position: 30% 18%; }
-    .speaker-photo.right { object-position: 72% 42%; }
-    .monogram {
-      width: 72px; height: 72px; margin-bottom: 16px; display: grid; place-items: center;
-      border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35);
-      background: linear-gradient(135deg, var(--gold-2), #B8932B);
-      color: var(--bg); font-size: 1.3rem; font-weight: 800;
-    }
-    .speaker h3 { margin: 0 0 6px; font-size: 1.35rem; }
-    .speaker .role { margin: 0 0 12px; color: var(--gold); font-size: .92rem; }
-    .speaker p { margin: 0 0 8px; color: var(--text-soft); font-size: .97rem; }
-    .speaker p:last-child { margin-bottom: 0; }
-    .medal-badge {
-      display: inline-block; margin: 2px 0 10px; padding: 6px 10px;
-      border: 1px solid rgba(212, 175, 55, .4); border-radius: 999px;
-      background: rgba(212, 175, 55, .08); color: #E8D9A8; font-size: .8rem;
-    }
-
-    .cases-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .case { padding: 26px 22px; border: 1px solid var(--line-soft); border-radius: var(--radius); background: rgba(255, 255, 255, .03); }
-    .case .metric { margin-bottom: 12px; color: var(--gold); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
-    .case h3 { margin: 0 0 8px; font-size: 1.15rem; }
-    .case p { margin: 0; color: var(--text-soft); font-size: .97rem; }
-    .case-img {
-      display: block; width: 100%; max-height: 220px;
-      object-fit: contain; border-radius: 12px;
-      margin: 12px 0; border: 1px solid var(--line-soft);
-      background: #fff;
-    }
-    .fineprint { margin: 20px 0 0; max-width: 72ch; color: #8FA1B7; font-size: .85rem; }
-
-    .reviews-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .review {
-      margin: 0; padding: 24px; border: 1px solid var(--line-soft); border-radius: var(--radius);
-      background: rgba(255, 255, 255, .03); display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-    }
-    .review-img {
-      display: block; width: 100%; max-height: 220px;
-      object-fit: contain; border-radius: 12px;
-      border: 1px solid var(--line-soft);
-      background: #fff;
-    }
-    .review blockquote { margin: 0; color: #E4ECF6; font-size: 1.02rem; }
-    .review figcaption { color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-
-    .price-card {
-      max-width: 680px; margin: 0 auto; padding: clamp(28px, 5vw, 48px);
-      text-align: center; border: 1px solid rgba(212, 175, 55, .45); border-radius: 28px;
-      background: radial-gradient(circle at top, rgba(212, 175, 55, .17), transparent 60%), rgba(255, 255, 255, .03);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, .25);
-    }
-    .price { margin: 10px 0 6px; color: var(--gold); font-size: clamp(2.8rem, 8vw, 4.4rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
-    .price-sub { margin: 0 0 20px; color: var(--muted); }
-    .price-list { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 8px; color: #D5DFEC; text-align: left; }
-    .price-list li::before {
-      content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px;
-      border-radius: 50%; background: var(--gold); vertical-align: middle;
-    }
-
-    .faq { max-width: 840px; margin: 0 auto; }
-
-    .final { border-top: 1px solid rgba(212, 175, 55, .2); background: linear-gradient(180deg, transparent, rgba(212, 175, 55, .08)); }
-    .final-grid { display: grid; gap: 36px; align-items: center; }
-    .final h2 { margin-bottom: 18px; }
-    .final p { color: var(--text-soft); }
-
-    .form-card { padding: 28px; border: 1px solid rgba(212, 175, 55, .35); border-radius: 24px; background: rgba(11, 31, 58, .72); }
-    .form-card h3 { margin: 0 0 18px; font-size: 1.35rem; }
-    .form-card label { display: block; margin-bottom: 14px; color: var(--text-soft); font-size: .88rem; font-weight: 600; }
-    .form-card input, .form-card textarea {
-      width: 100%; margin-top: 8px; padding: 14px 16px;
-      border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px;
-      background: rgba(255, 255, 255, .04); color: var(--white); font-family: inherit; font-size: 1rem; outline: none;
-    }
-    .form-card input:focus, .form-card textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, .16); }
-    .form-card textarea { min-height: 96px; resize: vertical; }
-    .form-card input.invalid, .form-card textarea.invalid { border-color: #FF8A8A; box-shadow: 0 0 0 3px rgba(255, 138, 138, .12); }
-    .check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 18px; color: #A9B7C9; font-size: .84rem; line-height: 1.4; }
-    .check input { width: auto; margin: 3px 0 0; accent-color: var(--gold); }
-    .form-card .btn { width: 100%; }
-    .form-error { margin: 12px 0 0; color: #FF9B9B; font-size: .9rem; }
-    .form-success { margin: 12px 0 0; color: #9BE7B0; font-weight: 700; }
-
-    .site-footer { padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, .08); color: #8FA1B7; font-size: .86rem; }
-    .footer-inner { display: flex; flex-direction: column; gap: 12px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a { color: var(--text-soft); }
-    .footer-links a:hover { color: var(--gold); }
-
-    @media (min-width: 560px) {
-      .pain-grid { grid-template-columns: repeat(2, 1fr); }
-      .format-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 700px) {
-      .results-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
-    }
-    @media (min-width: 760px) {
-      .cases-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 820px) {
-      .speakers-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 900px) {
-      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
-      .format-notes { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (min-width: 980px) {
-      .hero-grid { grid-template-columns: 1.05fr .95fr; }
-      .method-grid { grid-template-columns: 1.08fr .92fr; gap: 52px; }
-      .final-grid { grid-template-columns: 1.02fr .98fr; gap: 48px; }
-    }
-    @media (min-width: 1024px) {
-      .pain-grid { grid-template-columns: repeat(4, 1fr); }
-      .format-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    @media (min-width: 1100px) {
-      .nav { position: static; display: flex; flex-direction: row; gap: 15px; padding: 0; background: transparent; border: 0; }
-      .nav a { font-size: .84rem; }
-      .burger { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; animation: none !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выход за рамки. 1 ступень программы «Портфель решений»</title>
+<meta name="description" content="1 ступень «Выход за рамки»: переводим ситуацию в задачу и находим сильное решение инструментами ТРИЗ. 8–10 января 2027, Новосибирск, офлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1F3A;--gold:#D4AF37;--gold-2:#E3C04B;--gold-soft:rgba(212,175,55,.10);--white:#F5F7FA;--muted:#A9B7C9;--text-soft:#C9D5E4;--line-soft:rgba(255,255,255,.09);--radius:18px;--max:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:radial-gradient(900px 600px at 85% -10%,rgba(212,175,55,.14),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(30,80,140,.35),transparent 60%),var(--bg);color:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:var(--gold-2)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.section{padding:clamp(56px,8vw,104px) 0;position:relative}
+.section.alt{border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(212,175,55,.055),transparent 65%)}
+.kicker{margin:0 0 14px;color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h2{margin:0 0 28px;font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.1;letter-spacing:-.01em;font-weight:800}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--bg);padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(11,31,58,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.18)}
+.header-inner{max-width:var(--max);margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{color:var(--white);font-weight:800;font-size:1.02rem;white-space:nowrap}
+.logo span{color:var(--gold)}
+.nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:14px;padding:18px 20px 22px;background:var(--bg);border-bottom:1px solid var(--gold-soft)}
+.nav.open{display:flex}
+.nav a{color:var(--text-soft);font-size:.92rem;font-weight:600}
+.nav a:hover{color:var(--gold)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.burger{width:46px;height:46px;border-radius:12px;border:1px solid var(--gold-soft);background:transparent;color:var(--gold);font-size:1.25rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--bg);font-family:inherit;font-size:1rem;font-weight:800;text-align:center;cursor:pointer;transition:transform .15s ease,background .2s ease}
+.btn:hover{background:var(--gold-2);color:var(--bg);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--gold);border-color:rgba(212,175,55,.5)}
+.btn-ghost:hover{background:var(--gold-soft);color:var(--gold-2)}
+.btn-small{min-height:44px;padding:0 18px;font-size:.88rem}
+.hero{padding:clamp(44px,7vw,96px) 0}
+.hero-grid{display:grid;gap:44px;align-items:center}
+.hero-kicker{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--gold);color:var(--muted);font-size:.98rem}
+h1{margin:0 0 20px;font-size:clamp(2.1rem,6.4vw,3.8rem);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.lead{margin:0 0 28px;max-width:56ch;color:var(--text-soft);font-size:clamp(1rem,2.2vw,1.16rem)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.micro{margin:0;color:var(--muted);font-size:.88rem}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px}
+.glow{position:absolute;width:420px;height:420px;max-width:90vw;background:radial-gradient(circle,rgba(212,175,55,.26),transparent 65%);filter:blur(18px);pointer-events:none}
+.hero-photo-frame{position:relative;width:100%;max-width:430px;aspect-ratio:4/4.6;border-radius:24px;overflow:hidden;border:1px solid rgba(212,175,55,.45);background:#0F2947;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06) inset}
+.hero-photo-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.photo-caption{position:absolute;left:14px;right:14px;bottom:12px;padding:8px 12px;border-radius:12px;background:rgba(11,31,58,.78);color:#DCE6F2;font-size:.78rem;line-height:1.35;backdrop-filter:blur(8px)}
+.scheme{position:relative;width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px;border:1px solid rgba(212,175,55,.32);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
+.node{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid rgba(212,175,55,.42);border-radius:16px;background:rgba(212,175,55,.08);font-size:1.05rem;font-weight:700}
+.node.gold{background:rgba(212,175,55,.18);border-color:var(--gold);box-shadow:0 0 34px rgba(212,175,55,.16)}
+.node .num{color:var(--gold);font-size:.72rem;letter-spacing:.1em}
+.arrow{color:var(--gold);font-size:1.6rem;transform:rotate(90deg)}
+.pain-grid{display:grid;gap:16px;grid-template-columns:1fr}
+.pain-card{min-height:150px;padding:24px 20px;border:1px solid var(--line-soft);border-radius:var(--radius);background:rgba(255,255,255,.03);transition:border-color .2s ease,transform .2s ease}
+.pain-card:hover{border-color:rgba(212,175,55,.5);transform:translateY(-2px)}
+.pain-card .index{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.1em}
+.pain-card p{margin:14px 0 0;font-size:clamp(1.05rem,2vw,1.22rem);font-weight:700;line-height:1.25}
+.pain-card small{display:block;margin-top:8px;color:var(--muted);font-size:.88rem}
+.section-note{margin:28px 0 0;padding:20px 22px;border-left:2px solid var(--gold);border-radius:0 14px 14px 0;background:var(--gold-soft);color:#DCE6F2;font-size:1.04rem;font-weight:600}
+.method-grid{display:grid;gap:40px}
+.chips{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:9px 14px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:rgba(212,175,55,.06);color:#E8D9A8;font-size:.9rem}
+.quote-card{margin:0;padding:28px;border:1px solid rgba(212,175,55,.35);border-radius:22px;background:linear-gradient(160deg,rgba(212,175,55,.13),rgba(255,255,255,.02))}
+.big-quote{margin:0 0 18px;font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;line-height:1.25}
+.sub-quote{margin:0 0 14px;color:#D5DFEC;font-size:1.04rem}
+.quote-card footer{color:var(--gold);font-size:.88rem;font-weight:700}
+.results-grid{display:grid;gap:16px;grid-template-columns:1fr}
+.result-card{padding:26px 22px;border:1px solid var(--line-soft);border-radius:var(--radius);background:rgba(255,255,255,.03)}
+.result-card .num{color:var(--gold);font-size:.8rem;font-weight:800;letter-spacing:.1em}
+.result-card h3{margin:12px 0 8px;font-size:1.22rem}
+.result-card p{margin:0;color:var(--text-soft)}
+.cta-strip{margin-top:34px;padding:22px 24px;border:1px solid rgba(212,175,55,.28);border-radius:20px;background:var(--gold-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.cta-strip p{margin:0;font-weight:700;font-size:1.05rem}
+.acc{margin-bottom:12px;border:1px solid var(--line-soft);border-radius:16px;background:rgba(255,255,255,.02);overflow:hidden}
+.acc summary{display:flex;align-items:center;gap:14px;padding:20px 22px;cursor:pointer;list-style:none;font-weight:700;font-size:1.03rem}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";margin-left:auto;color:var(--gold);font-size:1.4rem;transition:transform .2s ease}
+.acc[open] summary::after{transform:rotate(45deg)}
+.acc summary .num{flex:0 0 auto;color:var(--gold);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.acc-body{padding:0 22px 20px;color:var(--text-soft)}
+.acc-body p{margin:0}
+.format-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.format-item{padding:20px;border:1px solid var(--line-soft);border-radius:16px;background:rgba(255,255,255,.03)}
+.format-item strong{display:block;color:var(--gold);font-size:1.16rem}
+.format-item span{color:var(--muted);font-size:.94rem}
+.format-notes{display:grid;gap:16px;margin-top:24px;grid-template-columns:1fr}
+.note-card{padding:22px;border:1px solid var(--line-soft);border-radius:16px;background:rgba(255,255,255,.03)}
+.note-card h3{margin:0 0 8px;font-size:1.1rem}
+.note-card p{margin:0;color:var(--text-soft)}
+.speakers-grid{display:grid;gap:18px;grid-template-columns:1fr}
+.speaker{padding:28px;border:1px solid var(--line-soft);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+.speaker-photo{width:96px;height:96px;margin-bottom:16px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.speaker-photo.left{object-position:30% 18%}
+.speaker-photo.right{object-position:72% 42%}
+.monogram{width:72px;height:72px;margin-bottom:16px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,var(--gold-2),#B8932B);color:var(--bg);font-size:1.3rem;font-weight:800}
+.speaker h3{margin:0 0 6px;font-size:1.35rem}
+.speaker .role{margin:0 0 12px;color:var(--gold);font-size:.92rem}
+.speaker p{margin:0 0 8px;color:var(--text-soft);font-size:.97rem}
+.speaker p:last-child{margin-bottom:0}
+.medal-badge{display:inline-block;margin:2px 0 10px;padding:6px 10px;border:1px solid rgba(212,175,55,.4);border-radius:999px;background:rgba(212,175,55,.08);color:#E8D9A8;font-size:.8rem}
+.cases-grid{display:grid;gap:16px;grid-template-columns:1fr}
+.case{padding:26px 22px;border:1px solid var(--line-soft);border-radius:var(--radius);background:rgba(255,255,255,.03)}
+.case .metric{margin-bottom:12px;color:var(--gold);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;line-height:1;letter-spacing:-.02em}
+.case h3{margin:0 0 8px;font-size:1.15rem}
+.case p{margin:0;color:var(--text-soft);font-size:.97rem}
+.case-img{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin:12px 0;border:1px solid var(--line-soft);background:#fff}
+.fineprint{margin:20px 0 0;max-width:72ch;color:#8FA1B7;font-size:.85rem}
+.reviews-grid{display:grid;gap:16px;grid-template-columns:1fr}
+.review{margin:0;padding:24px;border:1px solid var(--line-soft);border-radius:var(--radius);background:rgba(255,255,255,.03);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.review-img{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:12px;border:1px solid var(--line-soft);background:#fff}
+.review blockquote{margin:0;color:#E4ECF6;font-size:1.02rem}
+.review figcaption{color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.price-card{max-width:680px;margin:0 auto;padding:clamp(28px,5vw,48px);text-align:center;border:1px solid rgba(212,175,55,.45);border-radius:28px;background:radial-gradient(circle at top,rgba(212,175,55,.17),transparent 60%),rgba(255,255,255,.03);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.price{margin:10px 0 6px;color:var(--gold);font-size:clamp(2.8rem,8vw,4.4rem);font-weight:800;line-height:1;letter-spacing:-.03em}
+.price-sub{margin:0 0 20px;color:var(--muted)}
+.price-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px;color:#D5DFEC;text-align:left}
+.price-list li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--gold);vertical-align:middle}
+.faq{max-width:840px;margin:0 auto}
+.final{border-top:1px solid rgba(212,175,55,.2);background:linear-gradient(180deg,transparent,rgba(212,175,55,.08))}
+.final-grid{display:grid;gap:36px;align-items:center}
+.final h2{margin-bottom:18px}
+.final p{color:var(--text-soft)}
+.form-card{padding:28px;border:1px solid rgba(212,175,55,.35);border-radius:24px;background:rgba(11,31,58,.72)}
+.form-card h3{margin:0 0 18px;font-size:1.35rem}
+.form-card label{display:block;margin-bottom:14px;color:var(--text-soft);font-size:.88rem;font-weight:600}
+.form-card input,.form-card textarea{width:100%;margin-top:8px;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);color:var(--white);font-family:inherit;font-size:1rem;outline:none}
+.form-card input:focus,.form-card textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.16)}
+.form-card textarea{min-height:96px;resize:vertical}
+.form-card input.invalid,.form-card textarea.invalid{border-color:#FF8A8A;box-shadow:0 0 0 3px rgba(255,138,138,.12)}
+.check{display:flex;align-items:flex-start;gap:10px;margin-bottom:18px;color:#A9B7C9;font-size:.84rem;line-height:1.4}
+.check input{width:auto;margin:3px 0 0;accent-color:var(--gold)}
+.form-card .btn{width:100%}
+.form-error{margin:12px 0 0;color:#FF9B9B;font-size:.9rem}
+.form-success{margin:12px 0 0;color:#9BE7B0;font-weight:700}
+.site-footer{padding:40px 0;border-top:1px solid rgba(255,255,255,.08);color:#8FA1B7;font-size:.86rem}
+.footer-inner{display:flex;flex-direction:column;gap:12px}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px}
+.footer-links a{color:var(--text-soft)}
+.footer-links a:hover{color:var(--gold)}
+@media(min-width:560px){.pain-grid{grid-template-columns:repeat(2,1fr)}.format-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:700px){.results-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{flex-direction:row;align-items:center;justify-content:space-between}}
+@media(min-width:760px){.cases-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:820px){.speakers-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.reviews-grid{grid-template-columns:repeat(3,1fr)}.format-notes{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.05fr .95fr}.method-grid{grid-template-columns:1.08fr .92fr;gap:52px}.final-grid{grid-template-columns:1.02fr .98fr;gap:48px}}
+@media(min-width:1024px){.pain-grid{grid-template-columns:repeat(4,1fr)}.format-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.nav{position:static;display:flex;flex-direction:row;gap:15px;padding:0;background:transparent;border:0}.nav a{font-size:.84rem}.burger{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main">К содержанию</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="logo" href="#top">Сильные<span>решения</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top">Сильные<span>решения</span></a>
+    <nav id="nav" class="nav" aria-label="Основная навигация">
+      <a href="#pain">Ситуация</a>
+      <a href="#method">Метод</a>
+      <a href="#program">Программа</a>
+      <a href="#format">Формат</a>
+      <a href="#speakers">Спикеры</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#price">Стоимость</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-small" href="#leadForm" data-goal="cta_header">Пройти опрос</a>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
 
-      <nav id="nav" class="nav" aria-label="Основная навигация">
-        <a href="#pain">Ситуация</a>
-        <a href="#method">Метод</a>
-        <a href="#program">Программа</a>
-        <a href="#format">Формат</a>
-        <a href="#speakers">Спикеры</a>
-        <a href="#cases">Кейсы</a>
-        <a href="#price">Стоимость</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="btn btn-small" href="#leadForm" data-goal="cta_header">Пройти опрос</a>
-        <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">1 ступень программы «Портфель решений»</p>
+        <p class="hero-kicker" id="heroKicker">Если делать то же самое, что вчера, результат будет тот же. Другие результаты начинаются с другого мышления.</p>
+        <h1 id="heroTitle">Вы перепробовали всё, а потенциал так и не реализован?</h1>
+        <p class="lead">1 ступень «Выход за рамки»: переводим ситуацию в задачу и находим сильное решение инструментами ТРИЗ. 8–10 января 2027, Новосибирск, офлайн.</p>
+        <div class="cta-row">
+          <a class="btn" href="#leadForm" data-goal="cta_hero">Пройти опрос: ситуация или задача</a>
+          <a class="btn btn-ghost" href="#program">Смотреть программу</a>
+        </div>
+        <p class="micro">Группа 8 человек. 3 дня погружения, мастерская и защита проекта.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="glow" aria-hidden="true"></div>
+        <figure class="hero-photo-frame" id="heroPhotoFrame" style="margin:0">
+          <img class="hero-photo-img" id="heroPhoto" src="hero-speakers.jpg" alt="Спикеры программы «Выход за рамки» Людмила Семёнова и Анастасия Бессонова" loading="eager" onerror="this.style.display='none';document.getElementById('heroFallback').style.display='flex';">
+          <figcaption class="photo-caption">Людмила Семёнова и Анастасия Бессонова. «Выход за рамки»</figcaption>
+        </figure>
+        <div class="scheme" id="heroFallback" style="display:none;min-height:280px" aria-hidden="true">
+          <div class="node"><span class="num">01</span><span>Ситуация</span></div>
+          <span class="arrow">→</span>
+          <div class="node"><span class="num">02</span><span>Задача</span></div>
+          <span class="arrow">→</span>
+          <div class="node gold"><span class="num">03</span><span>Решение</span></div>
+        </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main id="main">
-    <!-- Блок 1. Hero -->
-    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">1 ступень программы «Портфель решений»</p>
-          <p class="hero-kicker" id="heroKicker">Если делать то же самое, что вчера, результат будет тот же. Другие результаты начинаются с другого мышления.</p>
-          <h1 id="heroTitle">Вы перепробовали всё, а потенциал так и не реализован?</h1>
-          <p class="lead">1 ступень «Выход за рамки»: переводим ситуацию в задачу и находим сильное решение инструментами ТРИЗ. 8–10 января 2027, Новосибирск, офлайн.</p>
-          <div class="cta-row">
-            <a class="btn" href="#leadForm" data-goal="cta_hero">Пройти опрос: ситуация или задача</a>
-            <a class="btn btn-ghost" href="#program">Смотреть программу</a>
-          </div>
-          <p class="micro">Группа 8 человек. 3 дня погружения, мастерская и защита проекта.</p>
-        </div>
-
-        <div class="hero-visual">
-          <div class="glow" aria-hidden="true"></div>
-
-          <figure class="hero-photo-frame" id="heroPhotoFrame" style="margin:0;">
-            <img
-              class="hero-photo-img"
-              id="heroPhoto"
-              src="hero-speakers.jpg"
-              alt="Спикеры программы «Выход за рамки» Людмила Семёнова и Анастасия Бессонова"
-              loading="eager"
-              onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';">
-            <figcaption class="photo-caption">Людмила Семёнова и Анастасия Бессонова. «Выход за рамки»</figcaption>
-          </figure>
-
-          <div class="scheme" id="heroFallback" style="display:none; min-height:280px;" aria-hidden="true">
-            <div class="node"><span class="num">01</span><span>Ситуация</span></div>
-            <span class="arrow">→</span>
-            <div class="node"><span class="num">02</span><span>Задача</span></div>
-            <span class="arrow">→</span>
-            <div class="node gold"><span class="num">03</span><span>Решение</span></div>
-          </div>
-        </div>
+  <section class="section" id="pain">
+    <div class="wrap">
+      <p class="kicker">🧭 Узнаваемая ситуация</p>
+      <h2>Знакомо? Тогда вы по адресу</h2>
+      <div class="pain-grid">
+        <div class="pain-card"><span class="index">01</span><p>«Делаю, а результат всё хуже»</p><small>Решения принимаются по кругу, а воз и ныне там</small></div>
+        <div class="pain-card"><span class="index">02</span><p>«Хожу по кругу в простых задачах»</p><small>Операционка съедает всё, до масштаба руки не доходят</small></div>
+        <div class="pain-card"><span class="index">03</span><p>«Хочу масштаба и делегирования, но не понимаю как»</p><small>Стратегия есть в голове, но не в календаре</small></div>
+        <div class="pain-card"><span class="index">04</span><p>«Боюсь потерять то, что есть»</p><small>Хочется других результатов, но без резких движений</small></div>
       </div>
-    </section>
+      <p class="section-note">Вопрос не только в том, ЧТО делать. Важно увидеть, КАК можно иначе. Чаще всего то, с чем приходит предприниматель, это не задача, а ситуация. Мы переводим её по алгоритму в задачу, и решение находится.</p>
+    </div>
+  </section>
 
-    <!-- Блок 2. Боль -->
-    <section class="section" id="pain">
-      <div class="wrap">
-        <p class="kicker">🧭 Узнаваемая ситуация</p>
-        <h2>Знакомо? Тогда вы по адресу</h2>
-
-        <div class="pain-grid">
-          <div class="pain-card">
-            <span class="index">01</span>
-            <p>«Делаю, а результат всё хуже»</p>
-            <small>Решения принимаются по кругу, а воз и ныне там</small>
-          </div>
-          <div class="pain-card">
-            <span class="index">02</span>
-            <p>«Хожу по кругу в простых задачах»</p>
-            <small>Операционка съедает всё, до масштаба руки не доходят</small>
-          </div>
-          <div class="pain-card">
-            <span class="index">03</span>
-            <p>«Хочу масштаба и делегирования, но не понимаю как»</p>
-            <small>Стратегия есть в голове, но не в календаре</small>
-          </div>
-          <div class="pain-card">
-            <span class="index">04</span>
-            <p>«Боюсь потерять то, что есть»</p>
-            <small>Хочется других результатов, но без резких движений</small>
-          </div>
-        </div>
-
-        <p class="section-note">Вопрос не только в том, ЧТО делать. Важно увидеть, КАК можно иначе. Чаще всего то, с чем приходит предприниматель, это не задача, а ситуация. Мы переводим её по алгоритму в задачу, и решение находится.</p>
-      </div>
-    </section>
-
-    <!-- Блок 3. Метод -->
-    <section class="section alt" id="method">
-      <div class="wrap method-grid">
-        <div>
-          <p class="kicker">🧩 Почему это работает</p>
-          <h2>Сначала задача, потом решение</h2>
-          <p>Системный подход, ТРИЗ и авторские инструменты. Готовых советов здесь не выдают: ситуация проходит разбор, превращается в задачу, и только потом мы ищем решение.</p>
-          <ul class="chips">
-            <li>Бизнес-Куб</li>
-            <li>27 стандартных ситуаций бизнеса</li>
-            <li>Solvers tech</li>
-            <li>ТРИЗ-карты «Руны разума»</li>
-            <li>Игра «Энергия бизнеса и жизни»</li>
-          </ul>
-          <p class="fineprint">Сделано с ТРИЗ: Boeing 767 (продажи $1,5 млрд), Samsung (эффект $2 млрд), P&amp;G (первый год продаж $135 млн), Mars (6 «нерешаемых» проблем), CSC (победа в тендере на $1 млрд), Linas Technology (заказаны 24 завода).</p>
-        </div>
-
-        <blockquote class="quote-card">
-          <p class="big-quote">80% успеха приходится на правильно поставленную задачу.</p>
-          <p class="sub-quote">«Нельзя решить задачу на том же уровне мышления, на котором она возникла».</p>
-          <footer>Альберт Эйнштейн</footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- Блок 4. Результаты -->
-    <section class="section" id="results">
-      <div class="wrap">
-        <p class="kicker">🎯 Что вы получите</p>
-        <h2>Что внутри программы «Выход за рамки»</h2>
-
-        <div class="results-grid">
-          <article class="result-card">
-            <span class="num">01</span>
-            <h3>Диагностика рамок</h3>
-            <p>Показываем, где буксует ваше решение.</p>
-          </article>
-          <article class="result-card">
-            <span class="num">02</span>
-            <h3>Инструменты ТРИЗ</h3>
-            <p>Разбираем, как находить сильные решения.</p>
-          </article>
-          <article class="result-card">
-            <span class="num">03</span>
-            <h3>Мастерская решений</h3>
-            <p>Разбор кейсов участников в группе.</p>
-          </article>
-          <article class="result-card">
-            <span class="num">04</span>
-            <h3>Защита проекта</h3>
-            <p>Решение проходит проверку группой и экспертами.</p>
-          </article>
-        </div>
-
-        <div class="cta-strip">
-          <p>Хотите понять, ситуация у вас или задача?</p>
-          <a class="btn" href="#leadForm" data-goal="cta_mid">Пройти опрос: ситуация или задача</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Блок 5. Программа -->
-    <section class="section alt" id="program">
-      <div class="wrap">
-        <p class="kicker">🗺 Программа</p>
-        <h2>4 модуля</h2>
-
-        <details class="acc">
-          <summary><span class="num">Модуль 1</span><span>Методы создания новых идей</span></summary>
-          <div class="acc-body">
-            <p>Разбираем, откуда берутся идеи и какие приёмы помогают их порождать. Опора на ТРИЗ и практику.</p>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="num">Модуль 2</span><span>Алгоритм перевода ситуации в задачу</span></summary>
-          <div class="acc-body">
-            <p>Учимся отличать ситуацию от задачи и переводить одно в другое по алгоритму.</p>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="num">Модуль 3</span><span>Технологии поиска решений</span></summary>
-          <div class="acc-body">
-            <p>Осваиваем технологии поиска решений и проверяем их на своих кейсах.</p>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="num">Модуль 4</span><span>Мастерская решений</span></summary>
-          <div class="acc-body">
-            <p>Межгрупповые встречи и защита проекта: решение проходит проверку группой и экспертами.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Блок 6. Формат -->
-    <section class="section" id="format">
-      <div class="wrap">
-        <p class="kicker">🧱 Формат</p>
-        <h2>Что входит и что унесёте с собой</h2>
-
-        <div class="format-grid">
-          <div class="format-item"><strong>3 дня</strong><span>погружения, 8–10 января 2027, 11:00–17:00</span></div>
-          <div class="format-item"><strong>Мастерская</strong><span>3 встречи после основного обучения</span></div>
-          <div class="format-item"><strong>Защита проекта</strong><span>1 день</span></div>
-          <div class="format-item"><strong>Сертификация</strong><span>по итогам ступени</span></div>
-        </div>
-
-        <div class="format-notes">
-          <div class="note-card">
-            <h3>Что унесёте с собой</h3>
-            <p>Новый взгляд на привычные бизнес-ситуации, алгоритмы поиска нестандартных решений, проработанную задачу из собственного бизнеса, план дальнейших действий и защиту проекта.</p>
-          </div>
-          <div class="note-card">
-            <h3>Группа 8 человек</h3>
-            <p>Результат Х8: видишь свои нерабочие стратегии в 8 раз быстрее, получаешь обратную связь и опыт думать друг о друге.</p>
-          </div>
-          <div class="note-card">
-            <h3>Работа между сессиями и треккинг</h3>
-            <p>Можно докрутить ситуацию на ходу. Треккинг под вашу компанию.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Блок 7. Спикеры -->
-    <section class="section alt" id="speakers">
-      <div class="wrap">
-        <p class="kicker">👤 Спикеры</p>
-        <h2>Кто ведёт ступень</h2>
-
-        <div class="speakers-grid">
-          <article class="speaker">
-            <img class="speaker-photo left" src="speakers-office.jpg" alt="Спикеры программы" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-            <div class="monogram" aria-hidden="true" style="display:none;">ЛС</div>
-            <h3>Людмила Семёнова</h3>
-            <p class="role">Бизнес-наставник, консультант, к.х.н., заслуженный деятель ТРИЗ-движения.</p>
-            <span class="medal-badge">Медаль «За вклад в развитие Новосибирской области»</span>
-            <p>Член РА ТРИЗ и МАССКиФ. 30+ лет бизнес-консалтинга и 20+ лет психологической практики.</p>
-            <p>Призёр «Женщина-бренд 2026». Обучает методу системных и бизнес-расстановок.</p>
-          </article>
-
-          <article class="speaker">
-            <img class="speaker-photo right" src="speakers-office.jpg" alt="Спикеры программы" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-            <div class="monogram" aria-hidden="true" style="display:none;">АБ</div>
-            <h3>Анастасия Бессонова</h3>
-            <p class="role">Бизнес-практик, основатель компании «Сибросток» (Sibrostok), ТРИЗ-практик.</p>
-            <p>к.п.н. Путь от микрозелени и «Коробочки здоровья» до федеральных сетей.</p>
-            <p>Медали «Гемма» и франшизы в Якутии, Тюмени, Абакане.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Блок 8. Кейсы -->
-    <section class="section" id="cases">
-      <div class="wrap">
-        <p class="kicker">📈 Кейсы</p>
-        <h2>Доказательства</h2>
-
-        <div class="cases-grid">
-          <article class="case">
-            <div class="metric">×20</div>
-            <h3>«Русский спраут. Сибирь» / «Проростки»</h3>
-            <img class="case-img" src="case-sprout.jpg" alt="Печать и подпись компании «Русский спраут. Сибирь» под отзывом" loading="lazy"
-                 onerror="this.style.display='none';">
-            <p>Попытка «дорогой» рекламы через снижение цены не дала результата. Стратегия по «Бизнес-кубу Семёновой» дала рост продаж в 20 раз, возвраты в отдельных точках снизились до 1%, фирма вышла на самоокупаемость без затрат на дорогую рекламу. Экономический эффект стратегии «углубления продаж» 56%.</p>
-          </article>
-
-          <article class="case">
-            <div class="metric">+50% / ещё вдвое</div>
-            <h3>«Био-Веста»</h3>
-            <p>Как увеличить продажи неизвестного продукта? Первый месяц рост продаж на 50%, в последующие 6 месяцев ещё вдвое без дополнительных затрат.</p>
-          </article>
-
-          <article class="case">
-            <div class="metric">8000 м²</div>
-            <h3>БФК</h3>
-            <p>В кризис приобрели цех 8000 м² на заводе им. Кузьмина.</p>
-          </article>
-
-          <article class="case">
-            <div class="metric">1000 участников</div>
-            <h3>НИИТО</h3>
-            <p>При урезании финансирования до 30% нашли ресурсы, приобрели «Ортос», организовали производство инструментов и провели конференцию на 1000 участников.</p>
-          </article>
-
-          <article class="case">
-            <div class="metric">Х6</div>
-            <h3>«Северсталь»</h3>
-            <p>Сократили расходы на 3%, рост прибыли бизнеса от 20% до Х6.</p>
-          </article>
-
-          <article class="case">
-            <div class="metric">Кратный рост за 3 месяца</div>
-            <h3>Ильгыз Валинуров, рекрутер</h3>
-            <p>Точка А: агентство в Новосибирске и амбициозная цель выйти на кратный рост прибыли за 3 месяца. Ресурс нашли во вкладе в образование и связи. Точка Б: агентство в Москве и автор известного тренинга по рекрутингу.</p>
-          </article>
-
-          <article class="case">
-            <div class="metric">300+ / 5000</div>
-            <h3>Масштаб программы</h3>
-            <p>Более 300 предприятий и 5000 предпринимателей стали участниками программы «Портфель решений». Среди них Сбербанк, Северсталь, БСФК, «Открытие», Tokioki и другие.</p>
-          </article>
-        </div>
-
-        <p class="fineprint">Кейсы публикуются анонимно, за каждым реальная деловая или личная история. Детали и имена конфиденциальны.</p>
-      </div>
-    </section>
-
-    <!-- Блок 9. Отзывы -->
-    <section class="section alt" id="reviews">
-      <div class="wrap">
-        <p class="kicker">💬 Отзывы</p>
-        <h2>Что говорят участники</h2>
-
-        <div class="reviews-grid">
-          <figure class="review">
-            <blockquote>«Объёмы продаж выросли в 20 раз, а возвраты товара уменьшились в некоторых точках до 1%. Фирма вышла на самоокупаемость и не понесла дополнительные затраты на дорогостоящую рекламу».</blockquote>
-            <figcaption>ООО «Русский спраут. Сибирь», 2012</figcaption>
-          </figure>
-
-          <figure class="review">
-            <img class="review-img" src="review-spetsavtomatika.jpg" alt="Благодарственное письмо ЗАО «ПО “Спецавтоматика”»" loading="lazy"
-                 onerror="this.style.display='none';">
-            <blockquote>«Большое спасибо Вам и коллективу ООО “Диол” за творческие решения и профессиональный подход при проведении семинара-тренинга по теме “Решение технических задач методом ТРИЗ”».</blockquote>
-            <figcaption>ЗАО «ПО “Спецавтоматика”», технический директор А. В. Чудаев, 2019</figcaption>
-          </figure>
-
-          <figure class="review">
-            <blockquote>«Поменялись картинки, поменялось отношение к жизни. Встряхнула мозги и получила жизненный тонус».</blockquote>
-            <figcaption>участник семинара «Обретение себя», 2003</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Блок 10. Стоимость и даты -->
-    <section class="section" id="price">
-      <div class="wrap">
-        <div class="price-card">
-          <p class="kicker">📅 Стоимость и даты</p>
-          <div class="price">60 000 ₽</div>
-          <p class="price-sub">за 1 ступень. Полная программа «Портфель решений» (3 ступени): 180 000 ₽, при оплате сразу 150 000 ₽.</p>
-
-          <ul class="price-list">
-            <li>Даты: 8–10 января 2027, 11:00–17:00</li>
-            <li>Формат: офлайн-программа с обучением ТРИЗ</li>
-            <li>Место: Новосибирск, Красный проспект, 92</li>
-            <li>Оплата: возможна рассрочка банка или внутренняя рассрочка, принимаем оплату от юр. лиц</li>
-            <li>Бонус за решение сегодня: выберите номер приёма ТРИЗ (1–48) и получите персональную подсказку в личные сообщения</li>
-          </ul>
-
-          <a class="btn" href="#leadForm" data-goal="cta_price">Забронировать место</a>
-          <p class="fineprint">Берём не всех, а только тех, кто реально в тупике и готов к перезагрузке мышления.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Блок 11. FAQ -->
-    <section class="section alt" id="faq">
-      <div class="wrap faq">
-        <p class="kicker">❓ FAQ</p>
-        <h2>Частые вопросы</h2>
-
-        <details class="acc">
-          <summary><span class="num">01</span><span>Кому подойдёт ступень, а кому нет?</span></summary>
-          <div class="acc-body">
-            <p>Подойдёт предпринимателю или руководителю, который перепробовал курсы, кредиты, новых маркетологов и продажников, а задача не решается. Не подойдёт тому, кто ждёт готовых советов и не готов менять мышление.</p>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="num">02</span><span>Что если я не из Новосибирска?</span></summary>
-          <div class="acc-body">
-            <p>Это офлайн-программа с обучением ТРИЗ: 8–10 января 2027, Новосибирск, Красный проспект, 92. Участие только офлайн, планируйте приезд.</p>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="num">03</span><span>Сколько времени нужно между сессиями?</span></summary>
-          <div class="acc-body">
-            <p>После основного обучения идут 3 встречи «Мастерской решений» и защита проекта. Работа между сессиями встроена в формат: можно докрутить ситуацию на ходу.</p>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="num">04</span><span>Что будет на выходе?</span></summary>
-          <div class="acc-body">
-            <p>Диагностика рамок, инструменты ТРИЗ, проработанная задача из собственного бизнеса, план дальнейших действий и защита проекта. На выходе решение, проверенное группой и экспертами.</p>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="num">05</span><span>Можно ли оплатить частями или от компании?</span></summary>
-          <div class="acc-body">
-            <p>Да. Полная программа (3 ступени) стоит 180 000 ₽, при оплате сразу 150 000 ₽. Возможна рассрочка банка или внутренняя рассрочка. Принимаем оплату от юридических лиц.</p>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="num">06</span><span>Чем это отличается от коучинга и бизнес-тренингов?</span></summary>
-          <div class="acc-body">
-            <p>Коучинг и бизнес-тренинги чаще работают с мотивацией и готовыми схемами. Здесь ситуация переводится в задачу, решение ищется инструментами ТРИЗ и проверяется на защите проекта.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Блок 12. Финальный призыв и форма -->
-    <section class="section final" id="apply">
-      <div class="wrap final-grid">
-        <div>
-          <p class="kicker">🚀 Финальный шаг</p>
-          <h2>Напишите «ОПРОС» в личку</h2>
-          <p>Пришлём 7 вопросов, которые покажут, ситуация у вас или задача. Ответы помогут понять, подходит ли вам ступень. Без давления и продаж в лоб.</p>
-          <p>Также можно написать Анастасии напрямую: <a href="https://t.me/Nasty_energia" target="_blank" rel="noopener" data-telegram>@Nasty_energia</a> или позвонить: <a href="tel:+79139376205">+7 (913) 937-62-05</a>.</p>
-
-          <div class="cta-row">
-            <a class="btn" href="https://t.me/Nasty_energia" target="_blank" rel="noopener" data-goal="cta_telegram" data-telegram>Написать в личку</a>
-            <a class="btn btn-ghost" href="#leadForm">Оставить заявку</a>
-          </div>
-        </div>
-
-        <form id="leadForm" class="form-card" novalidate>
-          <h3>Заявка на опрос</h3>
-
-          <label>
-            Имя
-            <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться">
-          </label>
-
-          <label>
-            Телефон или Telegram
-            <input type="text" name="contact" autocomplete="tel" placeholder="+7 900 000 00 00 или @username">
-          </label>
-
-          <label>
-            Короткий вопрос (необязательно)
-            <textarea name="question" placeholder="Что сейчас буксует?"></textarea>
-          </label>
-
-          <label class="check">
-            <input type="checkbox" name="consent">
-            <span>Согласен на обработку персональных данных и с <a href="/privacy" target="_blank" data-privacy>политикой конфиденциальности</a>.</span>
-          </label>
-
-          <button class="btn" type="submit">Отправить заявку</button>
-
-          <p class="form-error" id="formError" role="alert" hidden></p>
-          <p class="form-success" id="formSuccess" hidden>Заявка отправлена. Свяжемся с вами и пришлём опрос.</p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
+  <section class="section alt" id="method">
+    <div class="wrap method-grid">
       <div>
-        <strong>Центр «Сильные решения»</strong><br>
-        Новосибирск, Красный проспект, 92
+        <p class="kicker">🧩 Почему это работает</p>
+        <h2>Сначала задача, потом решение</h2>
+        <p>Системный подход, ТРИЗ и авторские инструменты. Готовых советов здесь не выдают: ситуация проходит разбор, превращается в задачу, и только потом мы ищем решение.</p>
+        <ul class="chips">
+          <li>Бизнес-Куб</li>
+          <li>27 стандартных ситуаций бизнеса</li>
+          <li>Solvers tech</li>
+          <li>ТРИЗ-карты «Руны разума»</li>
+          <li>Игра «Энергия бизнеса и жизни»</li>
+        </ul>
+        <p class="fineprint">Сделано с ТРИЗ: Boeing 767 (продажи $1,5 млрд), Samsung (эффект $2 млрд), P&amp;G (первый год продаж $135 млн), Mars (6 «нерешаемых» проблем), CSC (победа в тендере на $1 млрд), Linas Technology (заказаны 24 завода).</p>
       </div>
-      <div class="footer-links">
-        <a href="https://t.me/Nasty_energia" target="_blank" rel="noopener" data-telegram>Telegram @Nasty_energia</a>
-        <a href="tel:+79139376205">+7 (913) 937-62-05</a>
-        <a href="/privacy" target="_blank" data-privacy>Политика конфиденциальности</a>
-        <a href="#top">Наверх</a>
+      <blockquote class="quote-card">
+        <p class="big-quote">80% успеха приходится на правильно поставленную задачу.</p>
+        <p class="sub-quote">«Нельзя решить задачу на том же уровне мышления, на котором она возникла».</p>
+        <footer>Альберт Эйнштейн</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="wrap">
+      <p class="kicker">🎯 Что вы получите</p>
+      <h2>Что внутри программы «Выход за рамки»</h2>
+      <div class="results-grid">
+        <article class="result-card"><span class="num">01</span><h3>Диагностика рамок</h3><p>Показываем, где буксует ваше решение.</p></article>
+        <article class="result-card"><span class="num">02</span><h3>Инструменты ТРИЗ</h3><p>Разбираем, как находить сильные решения.</p></article>
+        <article class="result-card"><span class="num">03</span><h3>Мастерская решений</h3><p>Разбор кейсов участников в группе.</p></article>
+        <article class="result-card"><span class="num">04</span><h3>Защита проекта</h3><p>Решение проходит проверку группой и экспертами.</p></article>
+      </div>
+      <div class="cta-strip">
+        <p>Хотите понять, ситуация у вас или задача?</p>
+        <a class="btn" href="#leadForm" data-goal="cta_mid">Пройти опрос: ситуация или задача</a>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    const CONFIG = {
-      webhookUrl: '',
-      telegramLink: 'https://t.me/Nasty_energia',
-      ymCounterId: 0,
-      privacyUrl: '/privacy'
-    };
+  <section class="section alt" id="program">
+    <div class="wrap">
+      <p class="kicker">🗺 Программа</p>
+      <h2>4 модуля</h2>
+      <details class="acc"><summary><span class="num">Модуль 1</span><span>Методы создания новых идей</span></summary><div class="acc-body"><p>Разбираем, откуда берутся идеи и какие приёмы помогают их порождать. Опора на ТРИЗ и практику.</p></div></details>
+      <details class="acc"><summary><span class="num">Модуль 2</span><span>Алгоритм перевода ситуации в задачу</span></summary><div class="acc-body"><p>Учимся отличать ситуацию от задачи и переводить одно в другое по алгоритму.</p></div></details>
+      <details class="acc"><summary><span class="num">Модуль 3</span><span>Технологии поиска решений</span></summary><div class="acc-body"><p>Осваиваем технологии поиска решений и проверяем их на своих кейсах.</p></div></details>
+      <details class="acc"><summary><span class="num">Модуль 4</span><span>Мастерская решений</span></summary><div class="acc-body"><p>Межгрупповые встречи и защита проекта: решение проходит проверку группой и экспертами.</p></div></details>
+    </div>
+  </section>
 
-    document.querySelectorAll('[data-telegram]').forEach(function (a) {
-      a.href = CONFIG.telegramLink;
-    });
-    document.querySelectorAll('[data-privacy]').forEach(function (a) {
-      a.href = CONFIG.privacyUrl;
-    });
+  <section class="section" id="format">
+    <div class="wrap">
+      <p class="kicker">🧱 Формат</p>
+      <h2>Что входит и что унесёте с собой</h2>
+      <div class="format-grid">
+        <div class="format-item"><strong>3 дня</strong><span>погружения, 8–10 января 2027, 11:00–17:00</span></div>
+        <div class="format-item"><strong>Мастерская</strong><span>3 встречи после основного обучения</span></div>
+        <div class="format-item"><strong>Защита проекта</strong><span>1 день</span></div>
+        <div class="format-item"><strong>Сертификация</strong><span>по итогам ступени</span></div>
+      </div>
+      <div class="format-notes">
+        <div class="note-card"><h3>Что унесёте с собой</h3><p>Новый взгляд на привычные бизнес-ситуации, алгоритмы поиска нестандартных решений, проработанную задачу из собственного бизнеса, план дальнейших действий и защиту проекта.</p></div>
+        <div class="note-card"><h3>Группа 8 человек</h3><p>Результат Х8: видишь свои нерабочие стратегии в 8 раз быстрее, получаешь обратную связь и опыт думать друг о друге.</p></div>
+        <div class="note-card"><h3>Работа между сессиями и треккинг</h3><p>Можно докрутить ситуацию на ходу. Треккинг под вашу компанию.</p></div>
+      </div>
+    </div>
+  </section>
 
-    function loadMetrika(id) {
-      if (!id) return;
-      window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments); };
-      ym.l = 1 * new Date();
-      const s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://mc.yandex.ru/metrika/tag.js';
-      document.head.appendChild(s);
-      ym(id, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
-    }
+  <section class="section alt" id="speakers">
+    <div class="wrap">
+      <p class="kicker">👤 Спикеры</p>
+      <h2>Кто ведёт ступень</h2>
+      <div class="speakers-grid">
+        <article class="speaker">
+          <img class="speaker-photo left" src="speakers-office.jpg" alt="Спикеры программы" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+          <div class="monogram" aria-hidden="true" style="display:none">ЛС</div>
+          <h3>Людмила Семёнова</h3>
+          <p class="role">Бизнес-наставник, консультант, к.х.н., заслуженный деятель ТРИЗ-движения.</p>
+          <span class="medal-badge">Медаль «За вклад в развитие Новосибирской области»</span>
+          <p>Член РА ТРИЗ и МАССКиФ. 30+ лет бизнес-консалтинга и 20+ лет психологической практики.</p>
+          <p>Призёр «Женщина-бренд 2026». Обучает методу системных и бизнес-расстановок.</p>
+        </article>
+        <article class="speaker">
+          <img class="speaker-photo right" src="speakers-office.jpg" alt="Спикеры программы" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+          <div class="monogram" aria-hidden="true" style="display:none">АБ</div>
+          <h3>Анастасия Бессонова</h3>
+          <p class="role">Бизнес-практик, основатель компании «Сибросток» (Sibrostok), ТРИЗ-практик.</p>
+          <p>к.п.н. Путь от микрозелени и «Коробочки здоровья» до федеральных сетей.</p>
+          <p>Медали «Гемма» и франшизы в Якутии, Тюмени, Абакане.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    function trackGoal(name) {
-      if (window.ym && CONFIG.ymCounterId) {
-        ym(CONFIG.ymCounterId, 'reachGoal', name);
-      }
-      console.log('goal:', name);
-    }
+  <section class="section" id="cases">
+    <div class="wrap">
+      <p class="kicker">📈 Кейсы</p>
+      <h2>Доказательства</h2>
+      <div class="cases-grid">
+        <article class="case">
+          <div class="metric">×20</div>
+          <h3>«Русский спраут. Сибирь» / «Проростки»</h3>
+          <img class="case-img" src="case-sprout.jpg" alt="Печать и подпись компании «Русский спраут. Сибирь» под отзывом" loading="lazy" onerror="this.style.display='none';">
+          <p>Попытка «дорогой» рекламы через снижение цены не дала результата. Стратегия по «Бизнес-кубу Семёновой» дала рост продаж в 20 раз, возвраты в отдельных точках снизились до 1%, фирма вышла на самоокупаемость без затрат на дорогую рекламу. Экономический эффект стратегии «углубления продаж» 56%.</p>
+        </article>
+        <article class="case"><div class="metric">+50% / ещё вдвое</div><h3>«Био-Веста»</h3><p>Как увеличить продажи неизвестного продукта? Первый месяц рост продаж на 50%, в последующие 6 месяцев ещё вдвое без дополнительных затрат.</p></article>
+        <article class="case"><div class="metric">8000 м²</div><h3>БФК</h3><p>В кризис приобрели цех 8000 м² на заводе им. Кузьмина.</p></article>
+        <article class="case"><div class="metric">1000 участников</div><h3>НИИТО</h3><p>При урезании финансирования до 30% нашли ресурсы, приобрели «Ортос», организовали производство инструментов и провели конференцию на 1000 участников.</p></article>
+        <article class="case"><div class="metric">Х6</div><h3>«Северсталь»</h3><p>Сократили расходы на 3%, рост прибыли бизнеса от 20% до Х6.</p></article>
+        <article class="case"><div class="metric">Кратный рост за 3 месяца</div><h3>Ильгыз Валинуров, рекрутер</h3><p>Точка А: агентство в Новосибирске и амбициозная цель выйти на кратный рост прибыли за 3 месяца. Ресурс нашли во вкладе в образование и связи. Точка Б: агентство в Москве и автор известного тренинга по рекрутингу.</p></article>
+        <article class="case"><div class="metric">300+ / 5000</div><h3>Масштаб программы</h3><p>Более 300 предприятий и 5000 предпринимателей стали участниками программы «Портфель решений». Среди них Сбербанк, Северсталь, БСФК, «Открытие», Tokioki и другие.</p></article>
+      </div>
+      <p class="fineprint">Кейсы публикуются анонимно, за каждым реальная деловая или личная история. Детали и имена конфиденциальны.</p>
+    </div>
+  </section>
 
-    loadMetrika(CONFIG.ymCounterId);
+  <section class="section alt" id="reviews">
+    <div class="wrap">
+      <p class="kicker">💬 Отзывы</p>
+      <h2>Что говорят участники</h2>
+      <div class="reviews-grid">
+        <figure class="review">
+          <blockquote>«Объёмы продаж выросли в 20 раз, а возвраты товара уменьшились в некоторых точках до 1%. Фирма вышла на самоокупаемость и не понесла дополнительные затраты на дорогостоящую рекламу».</blockquote>
+          <figcaption>ООО «Русский спраут. Сибирь», 2012</figcaption>
+        </figure>
+        <figure class="review">
+          <img class="review-img" src="review-spetsavtomatika.jpg" alt="Благодарственное письмо ЗАО «ПО “Спецавтоматика”»" loading="lazy" onerror="this.style.display='none';">
+          <blockquote>«Большое спасибо Вам и коллективу ООО “Диол” за творческие решения и профессиональный подход при проведении семинара-тренинга по теме “Решение технических задач методом ТРИЗ”».</blockquote>
+          <figcaption>ЗАО «ПО “Спецавтоматика”», технический директор А. В. Чудаев, 2019</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote>«Поменялись картинки, поменялось отношение к жизни. Встряхнула мозги и получила жизненный тонус».</blockquote>
+          <figcaption>участник семинара «Обретение себя», 2003</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-    function initHeroAB() {
-      const params = new URLSearchParams(location.search);
-      let variant = params.get('h');
-      if (variant !== 'a' && variant !== 'b') {
-        variant = localStorage.getItem('hero_variant');
-      }
-      if (variant !== 'a' && variant !== 'b') {
-        variant = Math.random() < 0.5 ? 'a' : 'b';
-      }
-      localStorage.setItem('hero_variant', variant);
+  <!-- Блок 10. Стоимость и даты -->
+  <section class="section" id="price">
+    <div class="wrap">
+      <div class="price-card">
+        <p class="kicker">📅 Стоимость и даты</p>
+        <div class="price">60 000 ₽</div>
+        <p class="price-sub">за 1 ступень. Полная программа «Портфель решений» (3 ступени): 180 000 ₽, при оплате сразу 150 000 ₽.</p>
+        <ul class="price-list">
+          <li>Даты: 8–10 января 2027, 11:00–17:00</li>
+          <li>Формат: офлайн-программа с обучением ТРИЗ</li>
+          <li>Место: Новосибирск, Красный проспект, 92</li>
+          <li>Оплата: рассрочка банка или внутренняя рассрочка, принимаем оплату от юр. лиц</li>
+          <li>Бонус за решение сегодня: выберите номер приёма ТРИЗ (1–48) и получите персональную подсказку в личные сообщения</li>
+        </ul>
+        <a class="btn" href="#leadForm" data-goal="cta_price">Забронировать место</a>
+        <p class="fineprint">Берём не всех, а только тех, кто реально в тупике и готов к перезагрузке мышления.</p>
+      </div>
+    </div>
+  </section>
 
-      const title = document.getElementById('heroTitle');
-      const kicker = document.getElementById('heroKicker');
+  <section class="section alt" id="faq">
+    <div class="wrap faq">
+      <p class="kicker">❓ FAQ</p>
+      <h2>Частые вопросы</h2>
+      <details class="acc"><summary><span class="num">01</span><span>Кому подойдёт ступень, а кому нет?</span></summary><div class="acc-body"><p>Подойдёт предпринимателю или руководителю, который перепробовал курсы, кредиты, новых маркетологов и продажников, а задача не решается. Не подойдёт тому, кто ждёт готовых советов и не готов менять мышление.</p></div></details>
+      <details class="acc"><summary><span class="num">02</span><span>Что если я не из Новосибирска?</span></summary><div class="acc-body"><p>Это офлайн-программа с обучением ТРИЗ: 8–10 января 2027, Новосибирск, Красный проспект, 92. Участие только офлайн, планируйте приезд.</p></div></details>
+      <details class="acc"><summary><span class="num">03</span><span>Сколько времени нужно между сессиями?</span></summary><div class="acc-body"><p>После основного обучения идут 3 встречи «Мастерской решений» и защита проекта. Работа между сессиями встроена в формат: можно докрутить ситуацию на ходу.</p></div></details>
+      <details class="acc"><summary><span class="num">04</span><span>Что будет на выходе?</span></summary><div class="acc-body"><p>Диагностика рамок, инструменты ТРИЗ, проработанная задача из собственного бизнеса, план дальнейших действий и защита проекта. На выходе решение, проверенное группой и экспертами.</p></div></details>
+      <details class="acc"><summary><span class="num">05</span><span>Можно ли оплатить частями или от компании?</span></summary><div class="acc-body"><p>Да. Полная программа (3 ступени) стоит 180 000 ₽, при оплате сразу 150 000 ₽. Возможна рассрочка банка или внутренняя рассрочка. Принимаем оплату от юридических лиц.</p></div></details>
+      <details class="acc"><summary><span class="num">06</span><span>Чем это отличается от коучинга и бизнес-тренингов?</span></summary><div class="acc-body"><p>Коучинг и бизнес-тренинги чаще работают с мотивацией и готовыми схемами. Здесь ситуация переводится в задачу, решение ищется инструментами ТРИЗ и проверяется на защите проекта.</p></div></details>
+    </div>
+  </section>
 
-      if (variant === 'b' && title) {
-        title.textContent = 'Другие результаты начинаются с другого мышления.';
-        kicker.textContent = 'Если делать то же самое, что вчера, результат будет тот же.';
-      } else {
-        kicker.textContent = 'Если делать то же самое, что вчера, результат будет тот же. Другие результаты начинаются с другого мышления.';
-      }
-      document.documentElement.dataset.hero = variant;
-      trackGoal('hero_view_' + variant);
-    }
+  <section class="section final" id="apply">
+    <div class="wrap final-grid">
+      <div>
+        <p class="kicker">🚀 Финальный шаг</p>
+        <h2>Напишите «ОПРОС» в личку</h2>
+        <p>Пришлём 7 вопросов, которые покажут, ситуация у вас или задача. Ответы помогут понять, подходит ли вам ступень. Без давления и продаж в лоб.</p>
+        <p>Также можно написать Анастасии напрямую: <a href="https://t.me/Nasty_energia" target="_blank" rel="noopener" data-telegram>@Nasty_energia</a> или позвонить: <a href="tel:+79139376205">+7 (913) 937-62-05</a>.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://t.me/Nasty_energia" target="_blank" rel="noopener" data-goal="cta_telegram" data-telegram>Написать в личку</a>
+          <a class="btn btn-ghost" href="#leadForm">Оставить заявку</a>
+        </div>
+      </div>
+      <form id="leadForm" class="form-card" novalidate>
+        <h3>Заявка на опрос</h3>
+        <label>Имя<input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
+        <label>Телефон или Telegram<input type="text" name="contact" autocomplete="tel" placeholder="+7 900 000 00 00 или @username"></label>
+        <label>Короткий вопрос (необязательно)<textarea name="question" placeholder="Что сейчас буксует?"></textarea></label>
+        <label class="check"><input type="checkbox" name="consent"><span>Согласен на обработку персональных данных и с <a href="/privacy" target="_blank" data-privacy>политикой конфиденциальности</a>.</span></label>
+        <button class="btn" type="submit">Отправить заявку</button>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <p class="form-success" id="formSuccess" hidden>Заявка отправлена. Свяжемся с вами и пришлём опрос.</p>
+      </form>
+    </div>
+  </section>
+</main>
 
-    initHeroAB();
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>Центр «Сильные решения»</strong><br>
+      Новосибирск, Красный проспект, 92
+    </div>
+    <div class="footer-links">
+      <a href="https://t.me/Nasty_energia" target="_blank" rel="noopener" data-telegram>Telegram @Nasty_energia</a>
+      <a href="tel:+79139376205">+7 (913) 937-62-05</a>
+      <a href="/privacy" target="_blank" data-privacy>Политика конфиденциальности</a>
+      <a href="#top">Наверх</a>
+    </div>
+  </div>
+</footer>
 
-    const burger = document.querySelector('.burger');
-    const nav = document.getElementById('nav');
-    if (burger && nav) {
-      burger.addEventListener('click', function () {
-        const open = nav.classList.toggle('open');
-        burger.setAttribute('aria-expanded', String(open));
-      });
-      nav.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () {
-          nav.classList.remove('open');
-          burger.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
-    document.addEventListener('click', function (e) {
-      const el = e.target.closest('[data-goal]');
-      if (el) trackGoal(el.dataset.goal);
-    });
-
-    const form = document.getElementById('leadForm');
-    const errorEl = document.getElementById('formError');
-    const successEl = document.getElementById('formSuccess');
-
-    function setInvalid(el, on) {
-      if (!el) return;
-      el.classList.toggle('invalid', on);
-      if (on) el.setAttribute('aria-invalid', 'true');
-      else el.removeAttribute('aria-invalid');
-    }
-
-    function showError(message, focusEl) {
-      errorEl.textContent = message;
-      errorEl.hidden = false;
-      successEl.hidden = true;
-      if (focusEl) focusEl.focus();
-    }
-
-    if (form) {
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault();
-
-        const fd = new FormData(form);
-        const name = String(fd.get('name') || '').trim();
-        const contact = String(fd.get('contact') || '').trim();
-        const question = String(fd.get('question') || '').trim();
-        const consent = form.elements['consent'].checked;
-
-        const nameInput = form.elements['name'];
-        const contactInput = form.elements['contact'];
-        const consentInput = form.elements['consent'];
-
-        setInvalid(nameInput, false);
-        setInvalid(contactInput, false);
-        errorEl.hidden = true;
-
-        if (name.length < 2) {
-          setInvalid(nameInput, true);
-          showError('Напишите, как к вам обращаться.', nameInput);
-          return;
-        }
-
-        const digits = contact.replace(/\D/g, '');
-        const isTelegram = contact.indexOf('@') === 0 && contact.length > 2;
-        if (!isTelegram && digits.length < 10) {
-          setInvalid(contactInput, true);
-          showError('Укажите телефон или Telegram.', contactInput);
-          return;
-        }
-
-        if (!consent) {
-          showError('Нужно согласие на обработку персональных данных.', consentInput);
-          return;
-        }
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправляем...';
-
-        const payload = {
-          name: name,
-          contact: contact,
-          question: question,
-          consent: true,
-          hero: document.documentElement.dataset.hero || 'a',
-          page: location.href,
-          ts: new Date().toISOString()
-        };
-
-        try {
-          if (CONFIG.webhookUrl) {
-            const res = await fetch(CONFIG.webhookUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error('Bad response');
-          } else {
-            console.log('DEMO lead:', payload);
-            await new Promise(function (r) { setTimeout(r, 500); });
-          }
-
-          form.reset();
-          successEl.hidden = false;
-          errorEl.hidden = true;
-          trackGoal('lead_form_submit');
-        } catch (err) {
-          showError('Не получилось отправить. Напишите нам в Telegram.', null);
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalText;
-        }
-      });
-    }
-  </script>
-</body>
-</html>
+<script>
+const CONFIG={webhookUrl:'',telegramLink:'https://t.me/Nasty_energia',ymCounterId:0,privacyUrl:'/privacy'};
+document.querySelectorAll('[data-telegram]').forEach(a=>a.href=CONFIG.telegramLink);
+document.querySelectorAll('[data-privacy]').forEach(a=>a.href=CONFIG.privacyUrl);
+function loadMetrika(id){if(!id)return;window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)};ym.l=1*new Date();const s=document.createElement('script');s.async=true;s.src='https://mc.yandex.ru/metrika/tag.js';document.head.appendChild(s);ym(id,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true})}
+function trackGoal(name){if(window.ym&&CONFIG.ymCounterId){ym(CONFIG.ymCounterId,'reachGoal',name)}console.log('goal:',name)}
+loadMetrika(CONFIG.ymCounterId);
+function initHeroAB(){const params=new URLSearchParams(location.search);let variant=params.get('h');if(variant!=='a'&&variant!=='b')variant=localStorage.getItem('hero_variant');if(variant!=='a'&&variant!=='b')variant=Math.random()<0.5?'a':'b';localStorage.setItem('hero_variant',variant);const title=document.getElementById('heroTitle');const kicker=document.getElementById('heroKicker');if(variant==='b'&&title){title.textContent='Другие результаты начинаются с другого мышления.';kicker.textContent='Если делать то же самое, что вчера, результат будет тот же.'}else{kicker.textContent='Если делать то же самое, что вчера, результат будет тот же. Другие результаты начинаются с другого мышления.'}document.documentElement.dataset.hero=variant;trackGoal('hero_view_'+variant)}
+initHeroAB();
+const burger=document.querySelector('.burger');const nav=document.getElementById('nav');
+if(burger&&nav){burger.addEventListener('click',()=>{const open=nav.classList.toggle('open');burger.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}))}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-goal]');if(el)trackGoal(el.dataset.goal)});
+const form=document.getElementById('leadForm');const errorEl=document.getElementById('formError');const successEl=document.getElementById('formSuccess');
+function setInvalid(el,on){if(!el)return;el.classList.toggle('invalid',on);if(on)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}
+function showError(message,focusEl){errorEl.textContent=message;errorEl.hidden=false;successEl.hidden=true;if(focusEl)focusEl.focus()}
+if(form){form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form);const name=String(fd.get('name')||'').trim();const contact=String(fd.get('contact')||'').trim();const question=String(fd.get('question')||'').trim();const consent=form.elements['consent'].checked;const nameInput=form.elements['name'];const contactInput=form.elements['contact'];const consentInput=form.elements['consent'];setInvalid(nameInput,false);setInvalid(contactInput,false);errorEl.hidden=true;if(name.length<2){setInvalid(nameInput,true);showError('Напишите, как к вам обращаться.',nameInput);return}const digits=contact.replace(/\D/g,'');const isTelegram=contact.indexOf('@')===0&&contact.length>2;if(!isTelegram&&digits.length<10){setInvalid(contactInput,true);showError('Укажите телефон или Telegram.',contactInput);return}if(!consent){showError('Нужно согласие на обработку персональных данных.',consentInput);return}const submitBtn=form.querySelector('button[type="submit"]');const originalText=submitBtn.textContent;submitBtn.disabled=true;submitBtn.textContent='Отправляем...';const payload={name,contact,question,consent:true,hero:document.documentElement.dataset.hero||'a',page:location.href,ts:new Date().toISOString()};try{if(CONFIG.webhookUrl){const res=await fetch(CONFIG.webhookUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!res.ok)throw new Error('Bad response')}else{console.log('DEMO lead:',payload);await new Promise(r=>setTimeout(r,500))}form.reset();successEl.hidden=false;errorEl.hidden=true;trackGoal('lead_form_submit')}catch(err){showError('Не получилось отправить. Напишите нам в Telegram.',null)}finally{submitBtn.disabled=false;submitBtn.textContent=originalText}})}
+</script>
 </body>
 </html>
